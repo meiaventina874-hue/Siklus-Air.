@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Siklus Air</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#eff9ff;
+  color:#24415d;
+}
+
+header{
+  background:linear-gradient(120deg,#167bd8,#47c5ec);
+  color:white;
+  text-align:center;
+  padding:25px 12px;
+}
+
+header h1{
+  margin:0;
+  font-size:clamp(25px,5vw,36px);
+}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  background:white;
+  padding:13px;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 3px 10px #cfe5f0;
+}
+
+button{
+  border:0;
+  border-radius:12px;
+  padding:12px 16px;
+  background:#168bd2;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:4px;
+}
+
+button:hover{filter:brightness(.9)}
+
+main{
+  max-width:900px;
+  margin:auto;
+  padding:16px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.card{
+  background:white;
+  border-radius:20px;
+  padding:22px;
+  margin:16px 0;
+  box-shadow:0 5px 16px #d6e9f2;
+}
+
+.center{text-align:center}
+h2{color:#167dc1}
+
+.hero,.scene{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  border-radius:18px;
+  background:linear-gradient(#80d9ff,#d7f5ff 73%,#ffe6a0 73%);
+}
+
+.hero{
+  height:270px;
+  padding:24px 10px;
+}
+
+.hero h2{
+  position:relative;
+  z-index:2;
+  color:#145c91;
+}
+
+.hero-subtitle{
+  position:relative;
+  z-index:2;
+}
+
+.sun{
+  position:absolute;
+  z-index:1;
+  top:65px;
+  left:10%;
+  font-size:55px;
+  animation:shine 2s infinite alternate;
+}
+
+.cloud{
+  position:absolute;
+  z-index:1;
+  top:75px;
+  left:45%;
+  font-size:55px;
+  animation:movecloud 5s infinite alternate;
+}
+
+.cloud.two{
+  left:75%;
+  top:25px;
+  animation-delay:1s;
+}
+
+.sea{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:65px;
+  background:#209cda;
+}
+
+.waves{
+  font-size:29px;
+  white-space:nowrap;
+  animation:wave 4s infinite alternate;
+}
+
+@keyframes shine{
+  to{transform:scale(1.13) rotate(8deg)}
+}
+
+@keyframes movecloud{
+  to{transform:translateX(24px)}
+}
+
+@keyframes wave{
+  to{transform:translateX(18px)}
+}
+
+.scene{height:270px}
+.scene .sun{top:12px}
+.scene .cloud{top:35px}
+
+.vapor{
+  position:absolute;
+  bottom:65px;
+  left:27%;
+  font-size:26px;
+  animation:up 3s infinite ease-in;
+}
+
+.vapor.v2{
+  left:37%;
+  animation-delay:1s;
+}
+
+.vapor.v3{
+  left:45%;
+  animation-delay:1.6s;
+}
+
+.rain{
+  position:absolute;
+  top:105px;
+  right:24%;
+  font-size:24px;
+  animation:down 1.5s infinite;
+}
+
+.rain.r2{
+  right:30%;
+  animation-delay:.4s;
+}
+
+.rain.r3{
+  right:18%;
+  animation-delay:.8s;
+}
+
+@keyframes up{
+  0%{transform:translateY(0);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateY(-130px);opacity:0}
+}
+
+@keyframes down{
+  0%{transform:translateY(-10px);opacity:0}
+  30%{opacity:1}
+  100%{transform:translateY(95px);opacity:0}
+}
+
+.caption{
+  position:absolute;
+  z-index:2;
+  background:#fffdf0ef;
+  border:1px solid #e4d99a;
+  padding:7px 10px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:bold;
+  color:#34516a;
+  max-width:145px;
+}
+
+.cap1{left:8px;top:135px}
+.cap2{left:35%;top:12px}
+.cap3{right:8px;top:150px}
+
+.scene-legend{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.legend{
+  padding:8px 11px;
+  background:#eaf7ff;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.topic{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  border:2px solid #e0f1fa;
+  border-radius:15px;
+  padding:16px;
+  margin:13px 0;
+}
+
+.topic-icon{font-size:37px}
+
+.topic h3{
+  margin:0 0 8px;
+  color:#147bb9;
+}
+
+.topic p{
+  line-height:1.7;
+  margin:0 0 8px;
+}
+
+.note{
+  background:#fff8db;
+  padding:11px;
+  border-radius:10px;
+  line-height:1.6;
+}
+
+.option{
+  display:block;
+  width:100%;
+  max-width:580px;
+  text-align:left;
+  margin:10px auto;
+  background:#edf8ff;
+  color:#24415d;
+  border:2px solid #d7ebf6;
+}
+
+.option.correct{
+  background:#d9f9e9;
+  border-color:#26ad77;
+  color:#126543;
+}
+
+.option.wrong{
+  background:#ffebeb;
+  border-color:#ee8b8b;
+  color:#a22;
+}
+
+.option:disabled{cursor:default}
+
+#feedback{
+  font-weight:bold;
+  line-height:1.6;
+  margin:15px auto;
+  max-width:580px;
+}
+
+.progress{
+  height:11px;
+  background:#e3eff5;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+#bar{
+  height:100%;
+  width:0;
+  background:#20b77e;
+  transition:width .3s;
+}
+
+.small{
+  font-size:13px;
+  color:#668197;
+}
+
+/* PETUNJUK PEMAKAIAN */
+
+.instruction{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:15px;
+  margin:13px 0;
+  border:2px solid #e0f1fa;
+  border-radius:15px;
+  background:#fbfdff;
+}
+
+.instruction-icon{
+  font-size:32px;
+  min-width:40px;
+}
+
+.instruction h3{
+  margin:0 0 7px;
+  color:#147bb9;
+}
+
+.instruction p{
+  margin:0;
+  line-height:1.7;
+}
+
+.instruction-number{
+  background:#168bd2;
+  color:white;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  flex-shrink:0;
+}
+
+.tip{
+  background:#fff8db;
+  padding:15px;
+  border-radius:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#668197;
+  font-size:13px;
+  line-height:1.8;
+}
+
+@media(max-width:550px){
+  main{padding:10px}
+  .card{padding:16px}
+  .topic{padding:12px}
+  .scene{height:240px}
+  .instruction{padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💧 PETUALANGAN SIKLUS AIR</h1>
+<p>Media Pembelajaran IPA Kelas V SD</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">🏠 Beranda</button>
+<button onclick="showPage('petunjuk')">📖 Petunjuk</button>
+<button onclick="showPage('materi')">📚 Materi</button>
+<button onclick="showPage('kuis')">🎯 Kuis 10 Soal</button>
+</nav>
+
+<main>
+
+<!-- BERANDA -->
+
+<section id="home" class="page active">
+
+<div class="card center">
+
+<div class="hero">
+
+<h2>Yuk, Jelajahi Siklus Air!</h2>
+<p class="hero-subtitle">Ikuti perjalanan air di alam 🌎</p>
+
+<div class="sun">☀️</div>
+<div class="cloud">☁️</div>
+<div class="cloud two">☁️</div>
+
+<div class="sea">
+<div class="waves">🌊 🌊 🌊 🌊 🌊</div>
+</div>
+
+</div>
+
+<h2>Halo, Teman Belajar! 👋</h2>
+
+<p>
+Air yang kita gunakan setiap hari ternyata melakukan
+perjalanan yang menarik. Air menguap, membentuk awan,
+lalu turun kembali sebagai hujan.
+</p>
+
+<p>
+Ayo pelajari setiap tahapnya melalui gambar bergerak
+dan penjelasan sederhana!
+</p>
+
+<button onclick="showPage('materi')"
+style="background:#ff9f43;color:#633400">
+Mulai Belajar 🚀
+</button>
+
+<button onclick="showPage('kuis')"
+style="background:#20a779">
+Mulai Kuis 🎯
+</button>
+
+</div>
+
+<div class="card">
+<h2>🎯 Tujuan Pembelajaran</h2>
+
+<p>Setelah mempelajari materi ini, siswa diharapkan dapat:</p>
+
+<ul>
+<li>Menjelaskan pengertian siklus air.</li>
+<li>Mengenali tahapan-tahapan siklus air.</li>
+<li>Menjelaskan peran matahari dalam siklus air.</li>
+<li>Memahami pentingnya menjaga ketersediaan air bersih.</li>
+</ul>
+</div>
+
+</section>
+
+
+<!-- PETUNJUK PEMAKAIAN -->
+
+<section id="petunjuk" class="page">
+
+<div class="card">
+
+<h2 class="center">📖 Petunjuk Pemakaian</h2>
+
+<p class="center">
+Halo, teman belajar! 👋
+</p>
+
+<p>
+Sebelum memulai pembelajaran, bacalah petunjuk berikut
+agar kamu dapat menggunakan media pembelajaran
+Petualangan Siklus Air dengan mudah.
+</p>
+
+<div class="instruction">
+<div class="instruction-number">1</div>
+<div>
+<h3>🏠 Membuka Beranda</h3>
+<p>
+Saat website dibuka, kamu akan masuk ke halaman beranda.
+Di halaman ini terdapat pengenalan singkat tentang siklus
+air dan tujuan pembelajaran.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">2</div>
+<div>
+<h3>📖 Membaca Petunjuk</h3>
+<p>
+Pilih menu Petunjuk pada bagian atas untuk mengetahui
+cara menggunakan media pembelajaran ini.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">3</div>
+<div>
+<h3>📚 Membuka Materi</h3>
+<p>
+Klik tombol Materi untuk mempelajari pengertian siklus
+air dan tahapan-tahapannya. Bacalah penjelasan setiap
+materi dengan teliti.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">4</div>
+<div>
+<h3>🌍 Memperhatikan Gambar Animasi</h3>
+<p>
+Amati gambar bergerak yang tersedia pada materi.
+Gambar tersebut menunjukkan proses penguapan,
+pembentukan awan, dan turunnya hujan.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">5</div>
+<div>
+<h3>🎯 Mengerjakan Kuis</h3>
+<p>
+Setelah memahami materi, pilih menu Kuis 10 Soal.
+Bacalah setiap pertanyaan, kemudian klik salah satu
+jawaban yang menurutmu paling benar.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">6</div>
+<div>
+<h3>💡 Memeriksa Jawaban</h3>
+<p>
+Setelah memilih jawaban, kamu akan mendapatkan
+informasi apakah jawabanmu benar atau belum tepat.
+Bacalah penjelasan yang muncul.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">7</div>
+<div>
+<h3>🏆 Melihat Hasil Kuis</h3>
+<p>
+Selesaikan seluruh 10 soal untuk melihat nilai akhir.
+Nilai akan ditampilkan berdasarkan jumlah jawaban
+yang benar.
+</p>
+</div>
+</div>
+
+<div class="instruction">
+<div class="instruction-number">8</div>
+<div>
+<h3>🔄 Mengulangi Pembelajaran</h3>
+<p>
+Jika ingin mencoba kembali, klik tombol Ulangi Kuis.
+Kamu juga dapat membuka menu Materi untuk mempelajari
+kembali tahapan siklus air.
+</p>
+</div>
+</div>
+
+<div class="tip">
+<b>💙 Hal yang Perlu Diperhatikan:</b>
+<ul>
+<li>Gunakan media pembelajaran dengan tertib.</li>
+<li>Bacalah materi sebelum mengerjakan kuis.</li>
+<li>Jawablah soal secara mandiri.</li>
+<li>Perhatikan penjelasan setelah menjawab soal.</li>
+<li>Jangan lupa menjaga kebersihan sumber air.</li>
+</ul>
+</div>
+
+<div class="center">
+<button onclick="showPage('home')">
+🏠 Kembali ke Beranda
+</button>
+
+<button onclick="showPage('materi')"
+style="background:#20a779">
+Mulai Belajar 🚀
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- MATERI -->
+
+<section id="materi" class="page">
+
+<div class="card">
+
+<h2 class="center">🌍 Apa Itu Siklus Air?</h2>
+
+<p>
+Siklus air adalah proses perputaran air dari permukaan
+bumi ke udara, kemudian kembali lagi ke bumi.
+Proses ini berlangsung secara terus-menerus dan
+membantu menjaga ketersediaan air di alam.
+</p>
+
+<p>
+Energi panas dari matahari menjadi salah satu hal
+penting dalam siklus air. Panas matahari membantu
+air menguap, kemudian uap air membentuk awan dan
+akhirnya dapat turun sebagai hujan.
+</p>
+
+<div class="scene">
+
+<div class="sun">☀️</div>
+<div class="cloud">☁️</div>
+<div class="cloud two">☁️</div>
+
+<div class="vapor">💧</div>
+<div class="vapor v2">💧</div>
+<div class="vapor v3">💧</div>
+
+<div class="rain">💧</div>
+<div class="rain r2">💧</div>
+<div class="rain r3">💧</div>
+
+<div class="caption cap1">Air di laut menguap</div>
+<div class="caption cap2">Awan terbentuk</div>
+<div class="caption cap3">Hujan turun ke bumi</div>
+
+<div class="sea">
+<div class="waves">🌊 🌊 🌊 🌊 🌊</div>
+</div>
+
+</div>
+
+<div class="scene-legend">
+<span class="legend">☀️ Panas matahari</span>
+<span class="legend">💧 Uap air naik</span>
+<span class="legend">☁️ Pembentukan awan</span>
+<span class="legend">🌧️ Hujan turun</span>
+</div>
+
+<p class="small center">
+Keterangan gambar: animasi memperlihatkan penguapan
+air, pembentukan awan, dan turunnya hujan.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>📖 Tahapan Siklus Air</h2>
+
+<div class="topic">
+<div class="topic-icon">☀️</div>
+<div>
+<h3>1. Evaporasi (Penguapan)</h3>
+
+<p>
+Evaporasi adalah proses berubahnya air menjadi uap
+air karena menerima panas. Panas matahari membuat
+air di laut, sungai, dan danau menguap ke udara.
+Uap air tersebut naik ke atmosfer.
+</p>
+
+<p>
+Penguapan juga dapat terjadi dari permukaan tanah
+yang basah. Proses ini membantu memindahkan air
+dari permukaan bumi ke udara.
+</p>
+
+<div class="note">
+<b>Keterangan gambar ☀️</b><br>
+Matahari memanaskan air laut. Tanda tetesan yang
+bergerak ke atas menggambarkan uap air yang naik.
+</div>
+</div>
+</div>
+
+
+<div class="topic">
+<div class="topic-icon">☁️</div>
+<div>
+<h3>2. Kondensasi (Pengembunan)</h3>
+
+<p>
+Kondensasi adalah proses berubahnya uap air menjadi
+titik-titik air kecil ketika uap tersebut mendingin.
+Titik-titik air berkumpul dan membentuk awan yang
+dapat kita lihat di langit.
+</p>
+
+<p>
+Awan tersusun dari kumpulan titik air yang sangat
+kecil dan, pada kondisi tertentu, kristal es.
+Awan dapat berpindah tempat karena angin.
+</p>
+
+<div class="note">
+<b>Keterangan gambar ☁️</b><br>
+Awan menggambarkan kumpulan titik-titik air yang
+terbentuk dari uap air yang mendingin.
+</div>
+</div>
+</div>
+
+
+<div class="topic">
+<div class="topic-icon">🌧️</div>
+<div>
+<h3>3. Presipitasi (Jatuhnya Air)</h3>
+
+<p>
+Di dalam awan, titik-titik air dapat bergabung dan
+menjadi lebih besar. Ketika cukup berat, air jatuh
+ke bumi. Peristiwa ini disebut presipitasi.
+Bentuknya dapat berupa hujan, sedangkan di wilayah
+yang sangat dingin dapat berupa salju atau hujan es.
+</p>
+
+<p>
+Di Indonesia, presipitasi yang paling sering kita
+jumpai adalah hujan. Air hujan membantu mengisi
+sungai, danau, dan sumber air lainnya.
+</p>
+
+<div class="note">
+<b>Keterangan gambar 🌧️</b><br>
+Tetesan air yang bergerak turun menggambarkan
+hujan yang jatuh dari awan ke permukaan bumi.
+</div>
+</div>
+</div>
+
+
+<div class="topic">
+<div class="topic-icon">🌊</div>
+<div>
+<h3>4. Akumulasi (Pengumpulan Air)</h3>
+
+<p>
+Air hujan yang jatuh ke bumi dapat mengalir di
+permukaan tanah menuju selokan, sungai, dan danau,
+lalu sebagian menuju laut. Sebagian air juga
+meresap ke dalam tanah dan menjadi air tanah.
+</p>
+
+<p>
+Air yang terkumpul dapat mengalami penguapan
+kembali ketika terkena panas matahari. Karena itu,
+tahapan siklus air berlangsung berulang kali.
+</p>
+
+<div class="note">
+<b>Keterangan gambar 🌊</b><br>
+Laut dan sungai merupakan tempat berkumpulnya air.
+Air tersebut dapat menguap kembali dan memulai
+siklus berikutnya.
+</div>
+</div>
+</div>
+
+
+<div class="card" style="background:#e8f7ff">
+
+<h3>🌱 Mengapa Siklus Air Penting?</h3>
+
+<p>
+Siklus air membantu mendistribusikan air di alam,
+mengisi sumber air, dan mendukung kehidupan manusia,
+hewan, serta tumbuhan. Oleh sebab itu, kita perlu
+menjaga lingkungan, menghemat air, dan tidak
+mencemari sungai maupun sumber air lainnya.
+</p>
+
+</div>
+
+<div class="center">
+<button onclick="showPage('home')">
+🏠 Kembali ke Beranda
+</button>
+
+<button onclick="showPage('kuis')"
+style="background:#20a779">
+Kerjakan Kuis ➜
+</button>
+</div>
+
+</div>
+</section>
+
+
+<!-- KUIS -->
+
+<section id="kuis" class="page">
+
+<div class="card center">
+
+<h2>🎯 Kuis Siklus Air</h2>
+
+<p>
+Jawablah 10 pertanyaan untuk mengetahui pemahamanmu.
+</p>
+
+<div class="progress">
+<div id="bar"></div>
+</div>
+
+<p id="progressText">Soal 1 dari 10</p>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<div id="feedback" aria-live="polite"></div>
+
+<button id="next"
+onclick="nextQuestion()"
+style="display:none;background:#20a779">
+Soal Berikutnya ➜
+</button>
+
+<div id="result" style="display:none">
+
+<h2 id="score"></h2>
+
+<p id="message"></p>
+
+<button onclick="startQuiz()"
+style="background:#ff9f43;color:#633400">
+🔄 Ulangi Kuis
+</button>
+
+<button onclick="showPage('materi')">
+📚 Pelajari Lagi
+</button>
+
+<button onclick="showPage('home')">
+🏠 Beranda
+</button>
+
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+Media Pembelajaran IPA · Siklus Air · Kelas V SD
+<br>
+© 2026 Meyy Aventina
+</footer>
+
+
+<script>
+
+// PINDAH HALAMAN
+
+function showPage(id){
+
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+  if(id==='kuis'){
+    startQuiz();
+  }
+}
+
+
+// DAFTAR SOAL KUIS
+
+const questions=[
+
+{
+q:"Apa yang dimaksud dengan siklus air?",
+a:[
+"Perputaran air dari bumi ke udara dan kembali ke bumi",
+"Proses air berubah menjadi batu",
+"Perjalanan ikan di laut"
+],
+c:0,
+e:"Siklus air adalah perputaran air yang berlangsung terus-menerus."
+},
+
+{
+q:"Apa sumber panas utama yang membantu penguapan air?",
+a:[
+"Bulan",
+"Matahari",
+"Angin malam"
+],
+c:1,
+e:"Panas matahari memberikan energi untuk proses penguapan."
+},
+
+{
+q:"Apa arti evaporasi?",
+a:[
+"Air jatuh sebagai hujan",
+"Awan berubah menjadi tanah",
+"Air berubah menjadi uap"
+],
+c:2,
+e:"Evaporasi adalah proses penguapan air."
+},
+
+{
+q:"Apa yang terjadi saat kondensasi?",
+a:[
+"Uap air mendingin dan membentuk titik air",
+"Air mengalir ke sungai",
+"Tanah menjadi kering"
+],
+c:0,
+e:"Kondensasi menghasilkan titik-titik air yang dapat membentuk awan."
+},
+
+{
+q:"Apa nama proses jatuhnya air dari awan ke bumi?",
+a:[
+"Evaporasi",
+"Presipitasi",
+"Akumulasi"
+],
+c:1,
+e:"Presipitasi merupakan jatuhnya air dari awan, misalnya sebagai hujan."
+},
+
+{
+q:"Manakah yang merupakan tempat pengumpulan air?",
+a:[
+"Matahari",
+"Bintang",
+"Sungai dan laut"
+],
+c:2,
+e:"Air dapat terkumpul di sungai, danau, laut, dan di dalam tanah."
+},
+
+{
+q:"Mengapa awan dapat terbentuk?",
+a:[
+"Karena uap air mendingin dan membentuk titik air",
+"Karena air berubah menjadi pasir",
+"Karena matahari berubah menjadi awan"
+],
+c:0,
+e:"Uap air yang mendingin mengalami kondensasi."
+},
+
+{
+q:"Apa yang dapat terjadi pada air hujan setelah jatuh ke tanah?",
+a:[
+"Selalu menghilang",
+"Mengalir ke sungai atau meresap ke tanah",
+"Berubah menjadi matahari"
+],
+c:1,
+e:"Air hujan bisa mengalir di permukaan atau meresap menjadi air tanah."
+},
+
+{
+q:"Mengapa siklus air penting bagi kehidupan?",
+a:[
+"Agar air bersih selalu tercipta tanpa batas",
+"Agar semua sungai mengering",
+"Membantu menyediakan dan mendistribusikan air di alam"
+],
+c:2,
+e:"Siklus air membantu menjaga ketersediaan air bagi makhluk hidup."
+},
+
+{
+q:"Apa yang sebaiknya kita lakukan untuk menjaga sumber air?",
+a:[
+"Membuang sampah ke sungai",
+"Menghemat air dan tidak mencemari sungai",
+"Membiarkan keran terus terbuka"
+],
+c:1,
+e:"Menghemat air dan menjaga kebersihan sumber air membantu lingkungan."
+}
+
+];
+
+
+// VARIABEL KUIS
+
+let current=0;
+let points=0;
+let answered=false;
+
+
+// MEMULAI KUIS
+
+function startQuiz(){
+
+  current=0;
+  points=0;
+
+  document.getElementById('result').style.display='none';
+  document.getElementById('question').style.display='block';
+  document.getElementById('progressText').style.display='block';
+  document.getElementById('bar').style.width='0%';
+
+  renderQuestion();
+}
+
+
+// MENAMPILKAN SOAL
+
+function renderQuestion(){
+
+  answered=false;
+
+  const q=questions[current];
+
+  document.getElementById('progressText').textContent=
+  'Soal '+(current+1)+' dari 10';
+
+  document.getElementById('bar').style.width=
+  (current/10*100)+'%';
+
+  document.getElementById('question').textContent=q.q;
+
+  document.getElementById('feedback').textContent='';
+
+  document.getElementById('next').style.display='none';
+
+  const area=document.getElementById('options');
+
+  area.innerHTML='';
+
+  q.a.forEach((answer,i)=>{
+
+    const b=document.createElement('button');
+
+    b.className='option';
+
+    b.textContent=String.fromCharCode(65+i)+'. '+answer;
+
+    b.onclick=()=>checkAnswer(i,b);
+
+    area.appendChild(b);
+
+  });
+
+}
+
+
+// MEMERIKSA JAWABAN
+
+function checkAnswer(choice,selected){
+
+  if(answered)return;
+
+  answered=true;
+
+  const q=questions[current];
+
+  const buttons=document.querySelectorAll('.option');
+
+  buttons.forEach(b=>{
+    b.disabled=true;
+  });
+
+  const feedback=document.getElementById('feedback');
+
+  if(choice===q.c){
+
+    points++;
+
+    selected.classList.add('correct');
+
+    feedback.textContent=
+    '🎉 Jawaban benar! '+q.e;
+
+    feedback.style.color='#168451';
+
+  }else{
+
+    selected.classList.add('wrong');
+
+    buttons[q.c].classList.add('correct');
+
+    feedback.textContent=
+    '💡 Belum tepat. '+q.e;
+
+    feedback.style.color='#b65336';
+
+  }
+
+  document.getElementById('bar').style.width=
+  ((current+1)/10*100)+'%';
+
+  document.getElementById('next').textContent=
+  current===9?'Lihat Hasil 🏆':'Soal Berikutnya ➜';
+
+  document.getElementById('next').style.display=
+  'inline-block';
+
+}
+
+
+// SOAL BERIKUTNYA
+
+function nextQuestion(){
+
+  if(!answered)return;
+
+  if(current<9){
+
+    current++;
+
+    renderQuestion();
+
+    return;
+
+  }
+
+  // MENAMPILKAN HASIL KUIS
+
+  document.getElementById('question').style.display='none';
+
+  document.getElementById('progressText').style.display='none';
+
+  document.getElementById('options').innerHTML='';
+
+  document.getElementById('feedback').textContent='';
+
+  document.getElementById('next').style.display='none';
+
+  document.getElementById('result').style.display='block';
+
+  document.getElementById('score').textContent=
+  '🏆 Nilai Kamu: '+points*10;
+
+  document.getElementById('message').textContent=
+
+  points===10
+  ?'Sempurna! Kamu sangat memahami siklus air! 🌟':
+
+  points>=8
+  ?'Hebat! Pemahamanmu sudah sangat baik! 🎉':
+
+  points>=6
+  ?'Bagus! Pelajari lagi materi agar semakin paham! 😊':
+
+  'Jangan menyerah! Baca kembali materi, lalu coba lagi! 💙';
+
+}
+
+</script>
+
+</body>
+</html>
